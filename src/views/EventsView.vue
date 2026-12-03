@@ -1,26 +1,37 @@
 <template>
-  <div class="page">
-    <header>
-      <h1>Événements</h1>
-      <div>
-        <span class="user">{{ email }}</span>
-        <button @click="logout">Se déconnecter</button>
+  <div>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+      <div class="brand">🗳️ Campus Votes</div>
+      <div class="user-zone">
+        <span class="user">👤 {{ email }}</span>
+        <button class="logout" @click="logout">Se déconnecter</button>
       </div>
-    </header>
+    </nav>
 
-    <p v-if="message" class="message">{{ message }}</p>
-    <p v-if="loading">Chargement...</p>
-    <p v-else-if="events.length === 0">Aucun événement pour le moment.</p>
+    <!-- Bandeau -->
+    <section class="hero">
+      <h1>Événements à venir</h1>
+      <p>Vote Yes ou No : un seul vote par événement.</p>
+    </section>
 
-    <div class="grid">
-      <EventCard
-        v-for="event in events"
-        :key="event.id"
-        :event="event"
-        :userVote="myVotes[event.id] || null"
-        @vote="(choix) => voter(event.id, choix)"
-      />
-    </div>
+    <main class="page">
+      <p v-if="message" class="message">⚠️ {{ message }}</p>
+      <p v-if="loading" class="info">Chargement...</p>
+      <p v-else-if="events.length === 0" class="info">
+        Aucun événement pour le moment.
+      </p>
+
+      <div class="grid">
+        <EventCard
+          v-for="event in events"
+          :key="event.id"
+          :event="event"
+          :userVote="myVotes[event.id] || null"
+          @vote="(choix) => voter(event.id, choix)"
+        />
+      </div>
+    </main>
   </div>
 </template>
 
@@ -124,34 +135,81 @@ export default {
 </script>
 
 <style scoped>
-.page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px;
-}
-header {
+.navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+  padding: 14px 28px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4f46e5;
+}
+.user-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .user {
-  margin-right: 10px;
-  color: #555;
+  color: #6b7280;
+  font-size: 14px;
+}
+.logout {
+  padding: 8px 14px;
+  border: 1.5px solid #4f46e5;
+  background: white;
+  color: #4f46e5;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.logout:hover {
+  background: #4f46e5;
+  color: white;
+}
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  color: white;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed 50%, #ec4899);
+}
+.hero h1 {
+  margin: 0;
+  font-size: 34px;
+}
+.hero p {
+  margin: 8px 0 0;
+  opacity: 0.9;
+}
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
 }
 .message {
-  color: #c62828;
-  font-weight: bold;
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.info {
+  text-align: center;
+  color: #6b7280;
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
-}
-header button {
-  padding: 8px 12px;
-  cursor: pointer;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
 }
 </style>
