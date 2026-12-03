@@ -17,3 +17,20 @@ Application web permettant aux étudiants de voter « Yes » ou « No » pour de
 
 ## Déploiement
 `npm run build` puis `firebase deploy --only hosting`
+
+## Équipe du projet
+
+Ce projet a été réalisé par :
+
+- **ENNAJI imane**
+- **BENGUARA hiba**
+
+**Technologies utilisées :**
+- Vue.js
+- Firebase Authentication
+- Cloud Firestore
+- HTML / CSS / JavaScript
+
+**Formation :** G.info
+
+**Établissement :** ENSAs
